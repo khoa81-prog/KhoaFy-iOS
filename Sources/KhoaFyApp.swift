@@ -69,7 +69,7 @@ struct CoverImageView: View {
 
 struct LoginView: View {
     let accent: Color
-    let onSuccess: (ServerConfig) -> Unit
+    let onSuccess: (ServerConfig) -> Void
 
     @State private var url = "https://mira.nhacuakhoa.online"
     @State private var username = ""
@@ -164,7 +164,7 @@ struct DetailPagePayload: Identifiable {
 struct MainShellView: View {
     let client: SubsonicClient
     @ObservedObject var player: PlayerManager
-    let onLogout: () -> Unit
+    let onLogout: () -> Void
 
     @State private var selectedTab = 0
     @State private var randomSongs: [Song] = []
@@ -1484,8 +1484,8 @@ struct QueueSheetView: View {
             .navigationTitle("\(str.upNext) (\(player.queue.count))")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { EditButton() }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarLeading) { EditButton() }
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button(str.closeLabel) { dismiss() }
                 }
             }
@@ -1535,7 +1535,7 @@ struct RelatedSongsSheetView: View {
             .background(Color.appBg.ignoresSafeArea())
             .navigationTitle(str.relatedTitle)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(str.closeLabel) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .navigationBarTrailing) { Button(str.closeLabel) { dismiss() } } }
             .task {
                 related = await client.getSimilarSongs(seed: seed, count: 18)
                 loading = false
@@ -1609,7 +1609,7 @@ struct AlbumInfoSheetView: View {
             .background(Color.appBg.ignoresSafeArea())
             .navigationTitle(str.albumInfoTitle)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(str.closeLabel) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .navigationBarTrailing) { Button(str.closeLabel) { dismiss() } } }
             .task {
                 if !song.albumId.isEmpty {
                     tracks = await client.getAlbumSongs(albumId: song.albumId)
@@ -1683,7 +1683,7 @@ struct SongDetailSheet: View {
                 .padding(16)
             }
             .background(Color.appBg.ignoresSafeArea())
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(str.closeLabel) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .navigationBarTrailing) { Button(str.closeLabel) { dismiss() } } }
         }
     }
 }
@@ -1781,7 +1781,7 @@ struct SettingsView: View {
             }
             .navigationTitle(str.settingsTitle)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(str.closeLabel) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .navigationBarTrailing) { Button(str.closeLabel) { dismiss() } } }
         }
     }
 }
