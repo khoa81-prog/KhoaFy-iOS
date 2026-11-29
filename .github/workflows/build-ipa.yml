@@ -1,0 +1,56 @@
+name: Build & Release KhoaFy iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Unsigned Release App
+        run: |
+          xcodebuild             -project KhoaFy.xcodeproj             -scheme KhoaFy             -configuration Release             -sdk iphoneos             -derivedDataPath build             CODE_SIGNING_ALLOWED=NO             CODE_SIGNING_REQUIRED=NO             CODE_SIGN_IDENTITY=""             AD_HOC_CODE_SIGNING_ALLOWED=YES             build
+
+      - name: Package IPA
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/KhoaFy.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: KhoaFy.app not found!"
+            exit 1
+          fi
+          mkdir -p Payload
+          cp -r "$APP_PATH" Payload/
+          VERSION=$(grep 'MARKETING_VERSION:' project.yml | head -n 1 | awk -F'"' '{print $2}')
+          echo "APP_VERSION=$VERSION" >> $GITHUB_ENV
+          zip -qry "KhoaFy-iOS-v${VERSION}.ipa" Payload
+          ls -lh "KhoaFy-iOS-v${VERSION}.ipa"
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KhoaFy-iOS-v${{ env.APP_VERSION }}-IPA
+          path: KhoaFy-iOS-v${{ env.APP_VERSION }}.ipa
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION }}
+          name: KhoaFy iOS v${{ env.APP_VERSION }}
+          body: |
+            Bản cài đặt **KhoaFy iOS v${{ env.APP_VERSION }}** (file `.ipa` chưa ký — tương thích SideStore, AltStore, Sideloadly, TrollStore, ESign/Feather).
+          files: KhoaFy-iOS-v${{ env.APP_VERSION }}.ipa
