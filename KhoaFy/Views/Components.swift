@@ -10,6 +10,7 @@ struct KhoaFyColors {
     static let textPrimary = Color(red: 0.95, green: 0.97, blue: 0.98)
     static let textSecondary = Color(red: 0.63, green: 0.71, blue: 0.76)
 
+    @MainActor
     static func accent(for player: AudioPlayerManager) -> Color {
         if player.settings.themeId == "cover_art" {
             return player.dynamicAccentColor
