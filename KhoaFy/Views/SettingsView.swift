@@ -1,5 +1,10 @@
 import SwiftUI
 
+struct DropdownOption: Identifiable {
+    let id: Int
+    let label: String
+}
+
 struct SettingsView: View {
     @ObservedObject var player: AudioPlayerManager
     let client: SubsonicClient
@@ -289,7 +294,7 @@ struct SettingsView: View {
             .background(KhoaFyColors.bg.ignoresSafeArea())
             .navigationTitle(str.settingsTitle)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(str.close) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .navigationBarTrailing) { Button(str.close) { dismiss() } } }
             .onAppear { aurralInput = player.settings.aurralUrl }
         }
     }
@@ -357,7 +362,8 @@ struct SettingsView: View {
         expanded: Binding<Bool>,
         onSelect: @escaping (Int) -> Void
     ) -> some View {
-        let curLabel = options.first(where: { $0.0 == current })?.1 ?? options.first?.1 ?? ""
+        let items = options.map { DropdownOption(id: $0.0, label: $0.1) }
+        let curLabel = items.first(where: { $0.id == current })?.label ?? items.first?.label ?? ""
         return VStack(spacing: 4) {
             Button(action: { withAnimation { expanded.wrappedValue.toggle() } }) {
                 HStack(spacing: 10) {
@@ -374,14 +380,14 @@ struct SettingsView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             }
             if expanded.wrappedValue {
-                ForEach(options, id: \.0) { val, lbl in
-                    let sel = (val == current)
+                ForEach(items) { opt in
+                    let sel = (opt.id == current)
                     Button(action: {
-                        onSelect(val)
+                        onSelect(opt.id)
                         withAnimation { expanded.wrappedValue = false }
                     }) {
                         HStack {
-                            Text(lbl)
+                            Text(opt.label)
                                 .font(.subheadline.weight(sel ? .semibold : .regular))
                                 .foregroundColor(sel ? accent : KhoaFyColors.textPrimary)
                             Spacer()

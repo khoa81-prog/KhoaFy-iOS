@@ -289,8 +289,8 @@ struct QueueSheetView: View {
             .navigationTitle("\(str.queueTitle) (\(player.queue.count))")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { EditButton() }
-                ToolbarItem(placement: .topBarTrailing) { Button(str.close) { dismiss() } }
+                ToolbarItem(placement: .navigationBarLeading) { EditButton() }
+                ToolbarItem(placement: .navigationBarTrailing) { Button(str.close) { dismiss() } }
             }
         }
     }
@@ -382,7 +382,7 @@ struct AlbumAndRadioSheetView: View {
             .background(KhoaFyColors.bg.ignoresSafeArea())
             .navigationTitle(tab == 0 ? (song.album.isEmpty ? song.title : song.album) : str.songRadioTitle)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(str.close) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .navigationBarTrailing) { Button(str.close) { dismiss() } } }
         }
         .task {
             loadingAlbum = true

@@ -29,6 +29,7 @@ jobs:
 
       - name: Build Unsigned Release iOS App
         run: |
+          set -o pipefail
           xcodebuild \
             -project KhoaFy.xcodeproj \
             -scheme KhoaFy \
@@ -39,7 +40,11 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             AD_HOC_CODE_SIGNING_ALLOWED=YES \
-            build
+            build 2>&1 | tee xcodebuild.log || {
+              echo "=== SWIFT/XCODE ERRORS ==="
+              grep -E "error:|fatal error:" xcodebuild.log | tail -n 40
+              exit 1
+            }
 
       - name: Package IPA
         run: |

@@ -433,7 +433,7 @@ struct HomeTabView: View {
                     sectionTitle(str.recentlyPlayed)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
-                            ForEach(player.recentlyPlayed.prefix(12)) { s in
+                            ForEach(Array(player.recentlyPlayed.prefix(12))) { s in
                                 VStack(alignment: .leading, spacing: 5) {
                                     CoverArtView(url: client.coverArtURL(id: s.coverArtId, size: 220), size: 112, cornerRadius: 12)
                                     Text(s.title).font(.caption.weight(.semibold)).foregroundColor(KhoaFyColors.textPrimary).lineLimit(1)
@@ -451,7 +451,7 @@ struct HomeTabView: View {
                 if !randomSongs.isEmpty {
                     sectionTitle(str.quickPicks)
                     VStack(spacing: 4) {
-                        ForEach(randomSongs.prefix(8)) { s in
+                        ForEach(Array(randomSongs.prefix(8))) { s in
                             SongRowView(
                                 song: s,
                                 coverURL: client.coverArtURL(id: s.coverArtId, size: 160),
@@ -469,7 +469,7 @@ struct HomeTabView: View {
                 if !hddSongs.isEmpty {
                     sectionTitle(str.losslessHdd)
                     VStack(spacing: 4) {
-                        ForEach(hddSongs.prefix(6)) { s in
+                        ForEach(Array(hddSongs.prefix(6))) { s in
                             SongRowView(
                                 song: s,
                                 coverURL: client.coverArtURL(id: s.coverArtId, size: 160),
@@ -500,7 +500,7 @@ struct HomeTabView: View {
         .background(KhoaFyColors.bg.ignoresSafeArea())
         .navigationTitle("KhoaFy")
         .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .navigationBarTrailing) {
                 AirPlayPickerButton(tintColor: .white).frame(width: 26, height: 26)
                 Button(action: onOpenSettings) {
                     Image(systemName: "gearshape.fill").foregroundColor(accent)
@@ -634,7 +634,7 @@ struct SearchTabView: View {
                     }
                     if !albums.isEmpty {
                         Text(str.libAlbums).font(.headline).foregroundColor(accent).padding(.horizontal, 16)
-                        ForEach(albums.prefix(10)) { al in
+                        ForEach(Array(albums.prefix(10))) { al in
                             NavigationLink {
                                 SongListDetailView(
                                     title: al.name, subtitle: al.artist, coverArtId: al.coverArtId,
@@ -847,7 +847,7 @@ struct LibraryTabView: View {
             if !filteredAlbums.isEmpty {
                 Text("Album HDD (\(filteredAlbums.count))")
                     .font(.caption.weight(.bold)).foregroundColor(accent).padding(.horizontal, 16)
-                ForEach(filteredAlbums.prefix(60)) { al in
+                ForEach(Array(filteredAlbums.prefix(60))) { al in
                     NavigationLink {
                         SongListDetailView(
                             title: al.name, subtitle: al.artist, coverArtId: al.coverArtId,
@@ -876,7 +876,7 @@ struct LibraryTabView: View {
             if !filteredSongs.isEmpty {
                 Text("Bài hát HDD (\(filteredSongs.count))")
                     .font(.caption.weight(.bold)).foregroundColor(accent).padding(.horizontal, 16)
-                ForEach(filteredSongs.prefix(80)) { s in
+                ForEach(Array(filteredSongs.prefix(80))) { s in
                     SongRowView(
                         song: s, coverURL: client.coverArtURL(id: s.coverArtId, size: 160),
                         isPlayingThis: s.id == player.currentSong?.id, accent: accent,
