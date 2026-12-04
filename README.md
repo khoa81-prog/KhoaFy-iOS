@@ -1,10 +1,13 @@
-# KhoaFy iOS v1.0.0
+# KhoaFy iOS v1.8.7 (Native SwiftUI Port of KhoaFy Android v1.8.7)
 
-Ứng dụng nghe nhạc Mirasonic thuần **SwiftUI + AVPlayer** dành riêng cho iPhone/iPad, tự động build file **`.ipa`** qua GitHub Actions (`macos-latest`).
+Bản port đầy đủ của **KhoaFy v1.8.7** viết thuần SwiftUI (iOS 16+, không cần thư viện ngoài) tự động build ra file **`KhoaFy-iOS-v1.8.7.ipa`** qua GitHub Actions (`macos-15` + XcodeGen).
 
-## Tính năng cốt lõi trong bản iOS v1.0.0
-- Kết nối trực tiếp máy chủ **Mirasonic (Subsonic API)** với hỗ trợ nhiều tài khoản độc lập (lưu lịch sử & cài đặt riêng từng user).
-- **Trang chủ đầy đủ**: Lối tắt nhanh, **Your mixes** (4 Daily Mix + 4 Artist Radio), Đã phát gần đây, Nhạc Tự Host (LOSSLESS), Album nghe gần đây, Phát nhiều nhất, **Bài hát yêu thích** & **Gợi ý nghe nhanh** dạng 4 hàng vuốt ngang.
-- **Trình phát iOS mượt mà**: Phát nền + điều khiển Màn hình khóa/Control Center/Bluetooth/AirPlay, vuốt ngang ảnh bìa chuyển bài, nút `i` xem Thông tin Album, bấm tên bài xem Liên quan, bấm tên ca sĩ mở trang Nghệ sĩ, Lời bài hát, Hẹn giờ tắt nhạc.
-- **Hàng chờ thông minh**: Tự cuộn bài đang phát lên đầu, làm đen mờ bài đã phát, vuốt trái xóa tự bù bài mới, kéo thả sắp xếp.
-- **Tùy biến**: Song ngữ Tiếng Việt / English, 7 màu Theme, chọn chất lượng phát nhạc, ẩn vĩnh viễn playlist `[YTM]`.
+## Tính năng đầy đủ ngang bản Android v1.8.7
+- **Phát nhạc Lossless (FLAC/ALAC/WAV) & nền + AirPlay 2 + Lock Screen / CarPlay:** Dùng `AVPlayer` + `AVAudioSession(.playback)` + `MPNowPlayingInfoCenter` + `AVRoutePickerView`.
+- **Chất lượng âm thanh tách riêng Wi-Fi / Mạng di động (chuẩn YouTube Music):** Wi-Fi mặc định **Gốc (Lossless)**, mạng di động mặc định **Tự động (Automatic)** qua `NWPathMonitor`.
+- **Tự động phát tiếp theo (20–25 bài) tách biệt tuyệt đối HDD ↔ Online (v1.8.7):** Gồm cả tự nối bài cho album đơn 1 bài trên Trang chủ.
+- **Ưu tiên đưa bài hát lên phát kế tiếp (`playNextInQueue` v1.8.1):** Kéo ngay bài nằm dưới hàng chờ lên vị trí kế tiếp.
+- **Chống trùng bài + Dọn bài trùng 1 chạm + Menu nhấn giữ chuẩn YTM (v1.8.5–1.8.6):** Có mục *Xóa khỏi danh sách phát* trong menu nhấn giữ, nút *Dọn bài trùng*, và hộp thoại xác nhận khi admin xóa vĩnh viễn file trên HDD.
+- **Lọc sạch bài lạc nghệ sĩ trong Album HDD & tìm kiếm HDD chuẩn xác.**
+- **Đồng bộ cấu hình cá nhân K36 lên máy chủ (`saveUserPrefs` / `getUserPrefs`)** dùng chung dữ liệu với bản Android.
+- **Lời bài hát đồng bộ chạy chữ (Server + LRCLIB), thanh tua sóng nhạc (Waveform), màu tự động theo ảnh bìa & 3 kiểu UI Style căn giữa đều.**
